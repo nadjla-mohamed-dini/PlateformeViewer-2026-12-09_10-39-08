@@ -519,6 +519,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomsLoader
   roomsJson: {fileID: 4900000, guid: 40189082dccb6404b9865f4332e8304b, type: 3}
+  databaseTemplate: {fileID: 11400000, guid: 0b23051f35a550f40a60db853fd7d58e, type: 2}
 --- !u!4 &2003764729
 Transform:
   m_ObjectHideFlags: 0

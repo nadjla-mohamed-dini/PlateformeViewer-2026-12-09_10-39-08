@@ -1,0 +1,22 @@
+Parsing du JSON
+
+Structure pour les scripts:
+
+Scripts
+
+Données/data:
+
+RoomData.cs - Structure des données d'une pièce.
+RoomsFileData.cs - Structure de l'ensemble du fichier JSON.
+
+ScriptableObjects:
+
+RoomsDatabaseSO.cs - Stockage des données des pièces dans un ScriptableObject.
+
+Chargeurs/Loaders:
+
+RoomsLoader.cs - Lecture du fichier JSON et conversion des données.
+
+Gestionnaires/Managers:
+
+RoomDisplayManager.cs - Affichage des informations relatives à une pièce dans Unity.
