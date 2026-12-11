@@ -499,6 +499,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2003764729}
   - component: {fileID: 2003764728}
+  - component: {fileID: 2003764730}
   m_Layer: 0
   m_Name: DataManager
   m_TagString: Untagged
@@ -518,7 +519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1030af7ac9bfec54dae0b3712a61d468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomsLoader
-  roomsJson: {fileID: 4900000, guid: 40189082dccb6404b9865f4332e8304b, type: 3}
+  dataSourceComponent: {fileID: 2003764730}
   databaseTemplate: {fileID: 11400000, guid: 0b23051f35a550f40a60db853fd7d58e, type: 2}
 --- !u!4 &2003764729
 Transform:
@@ -535,6 +536,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2003764730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2003764727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b606d2e6e30e7094db2870b753a09a77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomsApiMock
+  roomsJson: {fileID: 4900000, guid: 40189082dccb6404b9865f4332e8304b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -1,57 +1,41 @@
-using System;
 using UnityEngine;
 
 public class RoomsLoader : MonoBehaviour
 {
-    [SerializeField] private TextAsset roomsJson;
+    [SerializeField] private MonoBehaviour dataSourceComponent;
     [SerializeField] private RoomsDatabaseSO databaseTemplate;
 
     private RoomsDatabaseSO runtimeDatabase;
+    private IRoomsDataSource dataSource;
 
     public RoomsDatabaseSO Database => runtimeDatabase;
 
     private void Start()
     {
-        LoadRooms();
+        dataSource = dataSourceComponent as IRoomsDataSource;
+
+        if (dataSource == null)
+        {
+            Debug.LogError("Invalid data source!");
+            return;
+        }
+
+        StartCoroutine(
+            dataSource.GetRooms(OnRoomsLoaded, OnLoadError)
+        );
     }
 
-    public void LoadRooms()
+    private void OnRoomsLoaded(RoomsFile data)
     {
-        if (roomsJson == null)
+        if (data == null || data.rooms == null || data.rooms.Length == 0)
         {
-            Debug.LogError("JSON file is not assigned!");
-            return;
-        }
-
-        RoomsFile data;
-
-        try
-        {
-            data = JsonUtility.FromJson<RoomsFile>(roomsJson.text);
-        }
-        catch (Exception exception)
-        {
-            Debug.LogError("JSON parsing error: " + exception.Message);
-            return;
-        }
-
-        if (data == null || data.rooms == null)
-        {
-            Debug.LogError("Could not read rooms from JSON!");
-            return;
-        }
-
-        if (data.rooms.Length == 0)
-        {
-            Debug.LogError("JSON contains no rooms!");
+            Debug.LogError("No rooms received!");
             return;
         }
 
         if (data.totalRooms != data.rooms.Length)
         {
-            Debug.LogWarning(
-                "Declared room count does not match actual room count!"
-            );
+            Debug.LogWarning("Room count mismatch!");
         }
 
         runtimeDatabase = databaseTemplate != null
@@ -77,9 +61,99 @@ public class RoomsLoader : MonoBehaviour
             );
         }
     }
+
+    private void OnLoadError(string error)
+    {
+        Debug.LogError("Rooms loading failed: " + error);
+    }
 }
 
 
+//avant api
+
+//using System;
+//using UnityEngine;
+
+//public class RoomsLoader : MonoBehaviour
+//{
+//    [SerializeField] private TextAsset roomsJson;
+//    [SerializeField] private RoomsDatabaseSO databaseTemplate;
+
+//    private RoomsDatabaseSO runtimeDatabase;
+
+//    public RoomsDatabaseSO Database => runtimeDatabase;
+
+//    private void Start()
+//    {
+//        LoadRooms();
+//    }
+
+//    public void LoadRooms()
+//    {
+//        if (roomsJson == null)
+//        {
+//            Debug.LogError("JSON file is not assigned!");
+//            return;
+//        }
+
+//        RoomsFile data;
+
+//        try
+//        {
+//            data = JsonUtility.FromJson<RoomsFile>(roomsJson.text);
+//        }
+//        catch (Exception exception)
+//        {
+//            Debug.LogError("JSON parsing error: " + exception.Message);
+//            return;
+//        }
+
+//        if (data == null || data.rooms == null)
+//        {
+//            Debug.LogError("Could not read rooms from JSON!");
+//            return;
+//        }
+
+//        if (data.rooms.Length == 0)
+//        {
+//            Debug.LogError("JSON contains no rooms!");
+//            return;
+//        }
+
+//        if (data.totalRooms != data.rooms.Length)
+//        {
+//            Debug.LogWarning(
+//                "Declared room count does not match actual room count!"
+//            );
+//        }
+
+//        runtimeDatabase = databaseTemplate != null
+//            ? Instantiate(databaseTemplate)
+//            : ScriptableObject.CreateInstance<RoomsDatabaseSO>();
+
+//        runtimeDatabase.name = "Runtime Rooms Database";
+//        runtimeDatabase.SetData(data);
+
+//        Debug.Log("Rooms loaded: " + runtimeDatabase.RoomCount);
+
+//        for (int i = 0; i < runtimeDatabase.RoomCount; i++)
+//        {
+//            RoomData room = runtimeDatabase.GetRoomAt(i);
+
+//            if (room == null)
+//                continue;
+
+//            Debug.Log(
+//                "Room: " + room.name +
+//                " | Floor: " + room.floor +
+//                " | Capacity: " + room.capacity
+//            );
+//        }
+//    }
+//}
+
+
+//premier version 
 
 //using System;
 //using UnityEngine;

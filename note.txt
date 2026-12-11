@@ -20,3 +20,8 @@ RoomsLoader.cs - Lecture du fichier JSON et conversion des données.
 Gestionnaires/Managers:
 
 RoomDisplayManager.cs - Affichage des informations relatives à une pièce dans Unity.
+
+
+API:
+- IRoomsDataSource.cs — une interface commune pour la réception des données.
+- RoomsApiMock.cs — simulation temporaire API.
