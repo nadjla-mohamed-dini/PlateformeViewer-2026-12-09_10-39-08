@@ -16,6 +16,9 @@ public class RoomsLoader : MonoBehaviour
     {
         if (FindAnyObjectByType<RoomDisplayManager>() == null)
             gameObject.AddComponent<RoomDisplayManager>();
+
+        if (FindAnyObjectByType<RoomVisualManager>() == null)
+            gameObject.AddComponent<RoomVisualManager>();
     }
 
     private void Start()

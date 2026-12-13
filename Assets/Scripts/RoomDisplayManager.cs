@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -52,6 +53,8 @@ public class RoomDisplayManager : MonoBehaviour
     private static readonly Color UnknownColor = new Color(0.40f, 0.43f, 0.48f, 1f);
 
     [SerializeField] private RoomsLoader roomsLoader;
+
+    public event Action<RoomData> RoomSelected;
 
     private Font font;
     private Sprite whiteSprite;
@@ -263,14 +266,32 @@ public class RoomDisplayManager : MonoBehaviour
         }
     }
 
+    public void SelectRoomById(string roomId)
+    {
+        if (database == null || string.IsNullOrEmpty(roomId))
+            return;
+
+        for (int i = 0; i < database.RoomCount; i++)
+        {
+            RoomData room = database.GetRoomAt(i);
+            if (room == null || room.id != roomId)
+                continue;
+
+            SelectRoom(i);
+            return;
+        }
+    }
+
     private void SelectRoom(int index)
     {
         if (database == null)
             return;
 
         selectedIndex = index;
-        ShowRoom(database.GetRoomAt(index));
+        RoomData room = database.GetRoomAt(index);
+        ShowRoom(room);
         RefreshRowColors();
+        RoomSelected?.Invoke(room);
     }
 
     private void ShowRoom(RoomData room)
