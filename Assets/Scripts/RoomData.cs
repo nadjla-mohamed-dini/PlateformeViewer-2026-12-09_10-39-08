@@ -14,4 +14,5 @@ public class RoomData
     public string category;
     public string[] features;
     public string generatedResourceName;
+    public string availability;
 }

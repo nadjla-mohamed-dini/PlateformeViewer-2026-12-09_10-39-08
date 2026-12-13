@@ -47,6 +47,10 @@ public class RoomsLoader : MonoBehaviour
 
         Debug.Log("Rooms loaded: " + runtimeDatabase.RoomCount);
 
+        int availableCount = 0;
+        int occupiedCount = 0;
+        int missingCount = 0;
+
         for (int i = 0; i < runtimeDatabase.RoomCount; i++)
         {
             RoomData room = runtimeDatabase.GetRoomAt(i);
@@ -54,12 +58,29 @@ public class RoomsLoader : MonoBehaviour
             if (room == null)
                 continue;
 
+            if (room.availability == "available")
+                availableCount++;
+            else if (room.availability == "occupied")
+                occupiedCount++;
+            else
+            {
+                missingCount++;
+                Debug.LogWarning("Missing availability: " + room.name);
+            }
+
             Debug.Log(
                 "Room: " + room.name +
                 " | Floor: " + room.floor +
-                " | Capacity: " + room.capacity
+                " | Capacity: " + room.capacity +
+                " | Availability: " + room.availability
             );
         }
+
+        Debug.Log(
+            "Availability in database — available: " + availableCount +
+            " | occupied: " + occupiedCount +
+            " | missing: " + missingCount
+        );
     }
 
     private void OnLoadError(string error)
