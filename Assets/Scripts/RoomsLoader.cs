@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class RoomsLoader : MonoBehaviour
@@ -9,6 +10,13 @@ public class RoomsLoader : MonoBehaviour
     private IRoomsDataSource dataSource;
 
     public RoomsDatabaseSO Database => runtimeDatabase;
+    public event Action<RoomsDatabaseSO> RoomsLoaded;
+
+    private void Awake()
+    {
+        if (FindAnyObjectByType<RoomDisplayManager>() == null)
+            gameObject.AddComponent<RoomDisplayManager>();
+    }
 
     private void Start()
     {
@@ -58,9 +66,9 @@ public class RoomsLoader : MonoBehaviour
             if (room == null)
                 continue;
 
-            if (room.availability == "available")
+            if (room.availability == "disponible")
                 availableCount++;
-            else if (room.availability == "occupied")
+            else if (room.availability == "occupé")
                 occupiedCount++;
             else
             {
@@ -77,10 +85,12 @@ public class RoomsLoader : MonoBehaviour
         }
 
         Debug.Log(
-            "Availability in database — available: " + availableCount +
-            " | occupied: " + occupiedCount +
+            "Availability in database — disponible: " + availableCount +
+            " | occupé: " + occupiedCount +
             " | missing: " + missingCount
         );
+
+        RoomsLoaded?.Invoke(runtimeDatabase);
     }
 
     private void OnLoadError(string error)

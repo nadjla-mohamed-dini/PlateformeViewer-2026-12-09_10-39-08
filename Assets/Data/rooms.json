@@ -13,7 +13,7 @@
       "category": "OTHER",
       "features": [],
       "generatedResourceName": "(OpenSpace)-La-Plateforme-Hangar-RDC-Jaune-OpenSpace (100)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "33485699362",
@@ -26,7 +26,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-01 (24)",
-      "availability": "occupied"
+      "availability": "occupé"
     },
     {
       "id": "33585699906",
@@ -39,7 +39,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-02 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "33685699358",
@@ -52,7 +52,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-03 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "33785699567",
@@ -65,7 +65,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-04 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "33885700872",
@@ -78,7 +78,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-05 (24)",
-      "availability": "occupied"
+      "availability": "occupé"
     },
     {
       "id": "33986377345",
@@ -91,7 +91,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-06 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "34086377282",
@@ -104,7 +104,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-07 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "34186377502",
@@ -117,7 +117,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-08 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "3631861628",
@@ -129,7 +129,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-SALLE DES SUCRES (250)",
-      "availability": "occupied"
+      "availability": "occupé"
     },
     {
       "id": "36486377801",
@@ -142,7 +142,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-10 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "37986377129",
@@ -155,7 +155,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Vert-09 (8)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "486993700",
@@ -168,7 +168,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-11 (24)",
-      "availability": "occupied"
+      "availability": "occupé"
     },
     {
       "id": "586993816",
@@ -181,7 +181,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-12 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "686993984",
@@ -194,7 +194,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-13 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "68754999223",
@@ -206,7 +206,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-SALLE CABARET (100)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "68787669592",
@@ -219,7 +219,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-20 (8)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "70987669307",
@@ -232,7 +232,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-19 (8)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "71087669857",
@@ -245,7 +245,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-18 (8)",
-      "availability": "occupied"
+      "availability": "occupé"
     },
     {
       "id": "71187669474",
@@ -258,7 +258,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-17 (8)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "71287669780",
@@ -271,7 +271,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-16 (8)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "71386993218",
@@ -284,7 +284,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-15 (8)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "74164217527",
@@ -296,7 +296,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Salle Bocaux (100)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "74388196755",
@@ -309,7 +309,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Rouge-22 (8)",
-      "availability": "occupied"
+      "availability": "occupé"
     },
     {
       "id": "75788884165",
@@ -322,7 +322,7 @@
       "category": "OTHER",
       "features": [],
       "generatedResourceName": "(OpenSpace)-La-Plateforme-Hangar-RDC-Bleu-OpenSpace (100)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "786993953",
@@ -335,7 +335,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Bleu-14 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "79122903673",
@@ -348,7 +348,7 @@
       "category": "OTHER",
       "features": [],
       "generatedResourceName": "(OpenSpace)-La-Plateforme-Hangar-RDC-Rouge-OpenSpace (100)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "83388196943",
@@ -361,7 +361,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-Rouge-21 (24)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "89163215558",
@@ -374,7 +374,7 @@
       "category": "OTHER",
       "features": [],
       "generatedResourceName": "(OpenSpace)-La-Plateforme-Hangar-RDC-Vert-OpenSpace (80)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "89459846684",
@@ -386,7 +386,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-1-Extra-Scolaire - Salle 4 (50)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "8954144198",
@@ -398,7 +398,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-1-Extra-Scolaire - Salle 3 (50)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "89623732173",
@@ -410,7 +410,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-1-Extra-Scolaire - Salle 2 (50)",
-      "availability": "occupied"
+      "availability": "occupé"
     },
     {
       "id": "8977239359",
@@ -422,7 +422,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-1-Extra-Scolaire - Salle 1 (50)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "91830537250",
@@ -434,7 +434,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-RDC-PLAZA (100)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "91894055447",
@@ -446,7 +446,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-1-PLAZA (50)",
-      "availability": "occupied"
+      "availability": "occupé"
     },
     {
       "id": "92781361388",
@@ -458,7 +458,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-1-Workshop 4 (20)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "92865780920",
@@ -470,7 +470,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-1-Workshop 3 (20)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "92948572432",
@@ -482,7 +482,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-1-Workshop 2 (20)",
-      "availability": "available"
+      "availability": "disponible"
     },
     {
       "id": "93086259644",
@@ -494,7 +494,7 @@
       "category": "CONFERENCE_ROOM",
       "features": [],
       "generatedResourceName": "La-Plateforme-Hangar-1-Workshop 1 (20)",
-      "availability": "occupied"
+      "availability": "occupé"
     }
   ]
 }
