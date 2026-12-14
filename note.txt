@@ -1,0 +1,38 @@
+Parsing du JSON
+
+Structure pour les scripts:
+
+Scripts
+
+Données/data:
+
+RoomData.cs - Structure des données d'une pièce.
+RoomsFileData.cs - Structure de l'ensemble du fichier JSON.
+
+ScriptableObjects:
+
+RoomsDatabaseSO.cs - Stockage des données des pièces dans un ScriptableObject.
+
+Chargeurs/Loaders:
+
+RoomsLoader.cs - Lecture du fichier JSON et conversion des données.
+
+Gestionnaires/Managers:
+
+RoomDisplayManager.cs - Affichage des informations relatives à une pièce dans Unity.
+
+
+API:
+- IRoomsDataSource.cs — une interface commune pour la réception des données.
+- RoomsApiMock.cs — simulation temporaire API.
+
+
+1. Modularité : oui. Chaque rôle reste dans sa classe. IRoomsDataSource fournit les salles, 
+RoomsApiMock est une source parmi d’autres, RoomsLoader les range dans le ScriptableObject,
+ et RoomDisplayManager ne fait qu’afficher ce que l’événement RoomsLoaded lui envoie. Changer 
+ la source ou l’affichage ne mélange pas le JSON, la base et le panneau.
+
+2. Travail d’équipe : oui. La maquette et la caméra sont des objets de PlateformScene, 
+à part de DataManager. L’équipe peut remplacer le modèle 3D et ajouter le déplacement de la caméra :
+ le JSON, le chargement et le panneau continuent de fonctionner tant que DataManager, 
+ les scripts et rooms.json restent en place.
