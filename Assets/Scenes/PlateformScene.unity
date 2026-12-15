@@ -2539,6 +2539,7 @@ GameObject:
   - component: {fileID: 2003764729}
   - component: {fileID: 2003764728}
   - component: {fileID: 2003764730}
+  - component: {fileID: 2003764733}
   - component: {fileID: 2003764731}
   - component: {fileID: 2003764732}
   m_Layer: 0
@@ -2560,7 +2561,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1030af7ac9bfec54dae0b3712a61d468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomsLoader
-  dataSourceComponent: {fileID: 2003764730}
+  dataSourceComponent: {fileID: 2003764733}
   databaseTemplate: {fileID: 11400000, guid: 0b23051f35a550f40a60db853fd7d58e, type: 2}
 --- !u!4 &2003764729
 Transform:
@@ -2590,6 +2591,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomsApiMock
   roomsJson: {fileID: 4900000, guid: 40189082dccb6404b9865f4332e8304b, type: 3}
+--- !u!114 &2003764733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2003764727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5c60718293a4b5c6d7e8f0123456789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomsHttpApiClient
+  baseUrl: http://localhost:8080/api/v1
+  preferHttp: 1
+  timeoutSeconds: 5
+  roomsCatalogJson: {fileID: 4900000, guid: 40189082dccb6404b9865f4332e8304b, type: 3}
+  roomLiveJson: {fileID: 4900000, guid: 7c4e9a2b1d8f4036a5e6b7c8d9e0f1a2, type: 3}
 --- !u!114 &2003764731
 MonoBehaviour:
   m_ObjectHideFlags: 0

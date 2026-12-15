@@ -66,6 +66,5 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
-    },
-    "dotnet.defaultSolution": "PlateformeViewer-2026-12-09_10-39-08.slnx"
+    }
 }

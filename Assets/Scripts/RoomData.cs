@@ -15,4 +15,7 @@ public class RoomData
     public string[] features;
     public string generatedResourceName;
     public string availability;
+    public string roomCode;
+    public string currentEvent;
+    public string nextEvent;
 }

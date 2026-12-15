@@ -1,0 +1,34 @@
+{
+  "rooms": [
+    {
+      "roomCode": "SALLE_DES_SUCRES",
+      "isOccupied": true,
+      "currentEvent": "Concert de démonstration",
+      "nextEvent": "Montage technique - 17:00"
+    },
+    {
+      "roomCode": "CONTENEUR_BLEU",
+      "isOccupied": false,
+      "currentEvent": "",
+      "nextEvent": "Atelier de démonstration - 11:00"
+    },
+    {
+      "roomCode": "CONTENEUR_ROUGE",
+      "isOccupied": true,
+      "currentEvent": "Réunion de démonstration",
+      "nextEvent": "Aucun événement prévu"
+    },
+    {
+      "roomCode": "CONTENEUR_VERT",
+      "isOccupied": false,
+      "currentEvent": "",
+      "nextEvent": "Cours de démonstration - 10:30"
+    },
+    {
+      "roomCode": "CONTENEUR_JAUNE",
+      "isOccupied": false,
+      "currentEvent": "",
+      "nextEvent": "Aucun événement prévu"
+    }
+  ]
+}

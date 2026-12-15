@@ -63,6 +63,8 @@ public class RoomDisplayManager : MonoBehaviour
     private Text floorValue;
     private Text capacityValue;
     private Text typeValue;
+    private Text currentEventValue;
+    private Text nextEventValue;
     private Text statusValue;
     private Text nameValue;
     private Text countLabel;
@@ -179,12 +181,14 @@ public class RoomDisplayManager : MonoBehaviour
         cardLayout.childControlHeight = true;
         cardLayout.childForceExpandWidth = true;
         cardLayout.childForceExpandHeight = false;
-        SetPreferredHeight(card, 248f);
+        SetPreferredHeight(card, 320f);
 
         nameValue = AddDetailRow(card.transform, "Nom");
         floorValue = AddDetailRow(card.transform, "Étage");
         capacityValue = AddDetailRow(card.transform, "Capacité");
         typeValue = AddDetailRow(card.transform, "Type");
+        currentEventValue = AddDetailRow(card.transform, "Événement");
+        nextEventValue = AddDetailRow(card.transform, "Prochain");
 
         GameObject badge = CreateImage("Status Badge", card.transform, UnknownColor);
         SetPreferredHeight(badge, 40f);
@@ -305,6 +309,8 @@ public class RoomDisplayManager : MonoBehaviour
             floorValue.text = "—";
             capacityValue.text = "—";
             typeValue.text = "—";
+            currentEventValue.text = "—";
+            nextEventValue.text = "—";
             statusValue.text = "Aucune salle";
             statusBadge.color = UnknownColor;
             return;
@@ -314,6 +320,8 @@ public class RoomDisplayManager : MonoBehaviour
         floorValue.text = FormatFloor(room.floor);
         capacityValue.text = FormatCapacity(room.capacity);
         typeValue.text = Display(room.type);
+        currentEventValue.text = DisplayEvent(room.currentEvent);
+        nextEventValue.text = DisplayEvent(room.nextEvent);
         statusValue.text = FormatStatus(room.availability);
         statusBadge.color = StatusColor(room.availability);
     }
@@ -452,6 +460,11 @@ public class RoomDisplayManager : MonoBehaviour
     private static string Display(string value)
     {
         return string.IsNullOrEmpty(value) ? "Non renseigné" : value;
+    }
+
+    private static string DisplayEvent(string value)
+    {
+        return string.IsNullOrEmpty(value) ? "Aucun" : value;
     }
 
     private static string FormatFloor(string floor)
