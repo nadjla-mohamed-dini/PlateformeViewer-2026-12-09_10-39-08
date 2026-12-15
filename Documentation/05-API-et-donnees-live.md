@@ -25,14 +25,14 @@ Principe (comme l’exemple web plateforme-viewer) :
 
 ## Nouveaux fichiers
 
-| Fichier | Rôle |
-|---------|------|
-| `Assets/Data/room-live.json` | Statut live mock : `roomCode`, `isOccupied`, `currentEvent`, `nextEvent` |
-| `Assets/Scripts/RoomLiveModels.cs` | Structures C# pour `room-live.json` |
-| `Assets/Scripts/ApiRoomModels.cs` | Structures C# pour la réponse HTTP `GET /rooms` |
-| `Assets/Scripts/RoomsDataMapper.cs` | Conversion API → local, merge catalogue + live / API |
-| `Assets/Scripts/RoomsLiveMock.cs` | Source `IRoomsDataSource` : catalogue + live seulement |
-| `Assets/Scripts/RoomsHttpApiClient.cs` | Source principale : catalogue + live + HTTP (fallback) |
+| Fichier                                | Rôle                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------ |
+| `Assets/Data/room-live.json`           | Statut live mock : `roomCode`, `isOccupied`, `currentEvent`, `nextEvent` |
+| `Assets/Scripts/RoomLiveModels.cs`     | Structures C# pour `room-live.json`                                      |
+| `Assets/Scripts/ApiRoomModels.cs`      | Structures C# pour la réponse HTTP `GET /rooms`                          |
+| `Assets/Scripts/RoomsDataMapper.cs`    | Conversion API → local, merge catalogue + live / API                     |
+| `Assets/Scripts/RoomsLiveMock.cs`      | Source `IRoomsDataSource` : catalogue + live seulement                   |
+| `Assets/Scripts/RoomsHttpApiClient.cs` | Source principale : catalogue + live + HTTP (fallback)                   |
 
 Champs ajoutés à `RoomData` : `roomCode`, `currentEvent`, `nextEvent`.
 
@@ -58,20 +58,20 @@ Ordre d’exécution :
 
 ### Correspondance `room-live.json` → Hangar
 
-| `roomCode` | Salles concernées |
-|------------|-------------------|
+| `roomCode`         | Salles concernées        |
+| ------------------ | ------------------------ |
 | `SALLE_DES_SUCRES` | nom contenant « Sucres » |
-| `CONTENEUR_BLEU` | nom commençant par Bleu |
-| `CONTENEUR_ROUGE` | nom commençant par Rouge |
-| `CONTENEUR_VERT` | nom commençant par Vert |
-| `CONTENEUR_JAUNE` | nom commençant par Jaune |
+| `CONTENEUR_BLEU`   | nom commençant par Bleu  |
+| `CONTENEUR_ROUGE`  | nom commençant par Rouge |
+| `CONTENEUR_VERT`   | nom commençant par Vert  |
+| `CONTENEUR_JAUNE`  | nom commençant par Jaune |
 
 ### Correspondance API HTTP → Hangar
 
 Match **strict** sur :
 
-- nom API = nom Hangar, ou  
-- code API = nom / id / `roomCode` Hangar  
+- nom API = nom Hangar, ou
+- code API = nom / id / `roomCode` Hangar
 
 Si l’API renvoie Amphithéâtre A / Labo (démo) et que le Hangar a Vert-01 / Bleu-17 → **0 salle mise à jour par HTTP**, mais le Hangar reste affiché grâce à `room-live.json`.
 
@@ -90,10 +90,10 @@ Containers colored: 22
 
 ## Mapping des statuts API
 
-| Statut API | Dans le projet |
-|------------|----------------|
-| `available`, `upcoming` | `disponible` |
-| `occupied`, `maintenance` | `occupé` |
+| Statut API                | Dans le projet |
+| ------------------------- | -------------- |
+| `available`, `upcoming`   | `disponible`   |
+| `occupied`, `maintenance` | `occupé`       |
 
 Événements API (`current_event` / `next_event`) : titre (+ horaire si présent) → `currentEvent` / `nextEvent`.
 
