@@ -82,6 +82,7 @@ public static class RoomsDataMapper
         if (live == null || live.rooms == null || live.rooms.Length == 0)
             return catalog;
 
+        int matched = 0;
         for (int i = 0; i < catalog.rooms.Length; i++)
         {
             RoomData room = catalog.rooms[i];
@@ -96,9 +97,73 @@ public static class RoomsDataMapper
             room.availability = match.isOccupied ? "occupé" : "disponible";
             room.currentEvent = match.currentEvent ?? string.Empty;
             room.nextEvent = match.nextEvent ?? string.Empty;
+            matched++;
         }
 
+        Debug.Log("Live merge: " + matched + " Hangar rooms updated.");
         return catalog;
+    }
+
+    /// <summary>
+    /// Garde le catalogue Hangar et met à jour statut/événements
+    /// uniquement pour les salles dont le nom (ou code) correspond à l'API.
+    /// </summary>
+    public static int MergeCatalogWithApi(RoomsFile catalog, ApiRoomsListResponse api)
+    {
+        if (catalog == null || catalog.rooms == null || api == null || api.rooms == null)
+            return 0;
+
+        int matched = 0;
+        for (int i = 0; i < catalog.rooms.Length; i++)
+        {
+            RoomData room = catalog.rooms[i];
+            if (room == null)
+                continue;
+
+            ApiRoomSummaryDto apiRoom = FindApiMatch(room, api.rooms);
+            if (apiRoom == null)
+                continue;
+
+            room.roomCode = apiRoom.code;
+            room.availability = ToLocalAvailability(apiRoom.status);
+            room.currentEvent = FormatEvent(apiRoom.current_event);
+            room.nextEvent = FormatEvent(apiRoom.next_event);
+            matched++;
+        }
+
+        return matched;
+    }
+
+    public static ApiRoomSummaryDto FindApiMatch(RoomData room, ApiRoomSummaryDto[] apiRooms)
+    {
+        if (room == null || apiRooms == null)
+            return null;
+
+        string roomName = room.name ?? string.Empty;
+        string roomId = room.id ?? string.Empty;
+        string roomCode = room.roomCode ?? string.Empty;
+
+        for (int i = 0; i < apiRooms.Length; i++)
+        {
+            ApiRoomSummaryDto apiRoom = apiRooms[i];
+            if (apiRoom == null)
+                continue;
+
+            string apiName = apiRoom.name ?? string.Empty;
+            string apiCode = apiRoom.code ?? string.Empty;
+
+            if (!string.IsNullOrEmpty(apiName) &&
+                string.Equals(apiName.Trim(), roomName.Trim(), StringComparison.OrdinalIgnoreCase))
+                return apiRoom;
+
+            if (!string.IsNullOrEmpty(apiCode) &&
+                (string.Equals(apiCode, roomName, StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(apiCode, roomId, StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(apiCode, roomCode, StringComparison.OrdinalIgnoreCase)))
+                return apiRoom;
+        }
+
+        return null;
     }
 
     public static RoomLiveEntry FindLiveMatch(RoomData room, RoomLiveEntry[] liveRooms)

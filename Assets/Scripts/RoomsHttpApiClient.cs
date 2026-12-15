@@ -4,8 +4,10 @@ using UnityEngine;
 using UnityEngine.Networking;
 
 /// <summary>
-/// Client HTTP pour campus-room-status-API.
-/// GET /api/v1/rooms — en cas d'échec, repli sur rooms.json + room-live.json.
+/// Charge toujours le catalogue Hangar (rooms.json),
+/// applique room-live.json, puis tente l'API HTTP pour
+/// mettre à jour statut/événements des salles qui matchent.
+/// Ne remplace jamais la liste Hangar par un autre bâtiment.
 /// </summary>
 public class RoomsHttpApiClient : MonoBehaviour, IRoomsDataSource
 {
@@ -17,35 +19,56 @@ public class RoomsHttpApiClient : MonoBehaviour, IRoomsDataSource
 
     public IEnumerator GetRooms(Action<RoomsFile> onSuccess, Action<string> onError)
     {
+        string catalogError;
+        RoomsFile catalog = RoomsDataMapper.ParseCatalog(roomsCatalogJson, out catalogError);
+        if (catalog == null)
+        {
+            onError?.Invoke(catalogError);
+            yield break;
+        }
+
+        string liveError;
+        RoomLiveFile live = RoomsDataMapper.ParseLive(roomLiveJson, out liveError);
+        if (live != null)
+            RoomsDataMapper.MergeCatalogWithLive(catalog, live);
+        else
+            Debug.LogWarning("Live JSON unavailable: " + liveError);
+
         if (preferHttp)
         {
             bool httpOk = false;
             string httpError = null;
-            RoomsFile httpData = null;
+            ApiRoomsListResponse apiResponse = null;
 
             yield return FetchRoomsFromHttp(
                 data =>
                 {
                     httpOk = true;
-                    httpData = data;
+                    apiResponse = data;
                 },
                 error => httpError = error
             );
 
-            if (httpOk && httpData != null && httpData.rooms != null && httpData.rooms.Length > 0)
+            if (httpOk && apiResponse != null && apiResponse.rooms != null)
             {
-                Debug.Log("HTTP API: rooms received (" + httpData.rooms.Length + ").");
-                onSuccess?.Invoke(httpData);
-                yield break;
+                int matched = RoomsDataMapper.MergeCatalogWithApi(catalog, apiResponse);
+                Debug.Log(
+                    "HTTP API: " + apiResponse.rooms.Length + " rooms received, " +
+                    matched + " Hangar rooms updated."
+                );
             }
-
-            Debug.LogWarning("HTTP API unavailable, fallback to live mock. " + httpError);
+            else
+            {
+                Debug.LogWarning("HTTP API unavailable, Hangar + room-live only. " + httpError);
+            }
         }
 
-        yield return LoadFallback(onSuccess, onError);
+        onSuccess?.Invoke(catalog);
     }
 
-    private IEnumerator FetchRoomsFromHttp(Action<RoomsFile> onSuccess, Action<string> onError)
+    private IEnumerator FetchRoomsFromHttp(
+        Action<ApiRoomsListResponse> onSuccess,
+        Action<string> onError)
     {
         string url = baseUrl.TrimEnd('/') + "/rooms";
         using (UnityWebRequest request = UnityWebRequest.Get(url))
@@ -83,30 +106,7 @@ public class RoomsHttpApiClient : MonoBehaviour, IRoomsDataSource
                 yield break;
             }
 
-            onSuccess?.Invoke(RoomsDataMapper.FromApiResponse(response));
+            onSuccess?.Invoke(response);
         }
-    }
-
-    private IEnumerator LoadFallback(Action<RoomsFile> onSuccess, Action<string> onError)
-    {
-        string catalogError;
-        RoomsFile catalog = RoomsDataMapper.ParseCatalog(roomsCatalogJson, out catalogError);
-        if (catalog == null)
-        {
-            onError?.Invoke(catalogError);
-            yield break;
-        }
-
-        string liveError;
-        RoomLiveFile live = RoomsDataMapper.ParseLive(roomLiveJson, out liveError);
-        if (live == null)
-        {
-            Debug.LogWarning("Fallback without live file: " + liveError);
-            onSuccess?.Invoke(catalog);
-            yield break;
-        }
-
-        onSuccess?.Invoke(RoomsDataMapper.MergeCatalogWithLive(catalog, live));
-        yield break;
     }
 }
